@@ -298,14 +298,15 @@ class TestLauncherTransportModes(unittest.TestCase):
         certs_dir = "./test_certs"
         result = launcher.launch(certs_dir=certs_dir)
 
-        self.assertEqual("ansys install path", result)
+        self.assertEqual(ANSYS_INSTALL_PATH, result)
         mock_exe_path.assert_called_once_with(year=None, release_number=None)
         mock_popen.assert_called_once()
-        self.assertEqual("sherlock launch command", mock_popen.call_args[0][0][0])
-        self.assertIn("--transport-mode=mtls", mock_popen.call_args[0][0])
-        self.assertIn("-grpcHost=127.0.0.1", mock_popen.call_args[0][0])
-        self.assertIn("-grpcPort=9090", mock_popen.call_args[0][0])
-        self.assertIn(f"--certs-dir={certs_dir}", mock_popen.call_args[0][0])
+        command_arguments = mock_popen.call_args[0][0]
+        self.assertEqual(SHERLOCK_LAUNCH_COMMAND, command_arguments[0])
+        self.assertIn("--transport-mode=mtls", command_arguments)
+        self.assertIn("-grpcHost=127.0.0.1", command_arguments)
+        self.assertIn("-grpcPort=9090", command_arguments)
+        self.assertIn(f"--certs-dir={certs_dir}", command_arguments)
 
     @patch("ansys.sherlock.core.launcher._is_port_available")
     @patch("subprocess.Popen")
@@ -325,19 +326,20 @@ class TestLauncherTransportModes(unittest.TestCase):
             uds_id=uds_id,
         )
 
-        self.assertEqual("ansys install path", result)
+        self.assertEqual(ANSYS_INSTALL_PATH, result)
         mock_exe_path.assert_called_once_with(year=None, release_number=None)
         mock_popen.assert_called_once()
-        self.assertEqual("sherlock launch command", mock_popen.call_args[0][0][0])
-        self.assertIn("--transport-mode=uds", mock_popen.call_args[0][0])
-        self.assertIn(f"--uds-dir={uds_dir}", mock_popen.call_args[0][0])
-        self.assertIn(f"--uds-id={uds_id}", mock_popen.call_args[0][0])
+        command_arguments = mock_popen.call_args[0][0]
+        self.assertEqual(SHERLOCK_LAUNCH_COMMAND, command_arguments[0])
+        self.assertIn("--transport-mode=uds", command_arguments)
+        self.assertIn(f"--uds-dir={uds_dir}", command_arguments)
+        self.assertIn(f"--uds-id={uds_id}", command_arguments)
 
     @patch("ansys.sherlock.core.launcher._is_port_available")
     @patch("subprocess.Popen")
     @patch(
         "ansys.sherlock.core.launcher._get_sherlock_exe_path",
-        return_value=("sherlock launch command", SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
+        return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
     )
     def test_launch_wnua(self, mock_exe_path, mock_popen, mock_port_available):
         mock_port_available.return_value = True
@@ -348,10 +350,11 @@ class TestLauncherTransportModes(unittest.TestCase):
         self.assertEqual(ANSYS_INSTALL_PATH, result)
         mock_exe_path.assert_called_once_with(year=None, release_number=None)
         mock_popen.assert_called_once()
-        self.assertEqual("sherlock launch command", mock_popen.call_args[0][0][0])
-        self.assertIn("--transport-mode=wnua", mock_popen.call_args[0][0])
-        self.assertIn("-grpcHost=127.0.0.1", mock_popen.call_args[0][0])
-        self.assertIn("-grpcPort=9090", mock_popen.call_args[0][0])
+        command_arguments = mock_popen.call_args[0][0]
+        self.assertEqual(SHERLOCK_LAUNCH_COMMAND, command_arguments[0])
+        self.assertIn("--transport-mode=wnua", command_arguments)
+        self.assertIn("-grpcHost=127.0.0.1", command_arguments)
+        self.assertIn("-grpcPort=9090", command_arguments)
 
     # ----------------------------------------------------------------------------------------
     # Tests: connect
