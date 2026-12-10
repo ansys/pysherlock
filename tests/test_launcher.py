@@ -139,10 +139,7 @@ class TestLauncher(unittest.TestCase):
     # Tests: launch_and_connect
     # ----------------------------------------------------------------------------------------
     @patch("ansys.sherlock.core.launcher.connect")
-    @patch(
-        "ansys.sherlock.core.launcher.launch",
-        return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
-    )
+    @patch("ansys.sherlock.core.launcher.launch")
     def test_launch_and_connect_forwards_connection_options(self, mock_launch, mock_connect):
         sherlock, ansys_install_path = launcher.launch_and_connect(
             host="192.0.2.10",
