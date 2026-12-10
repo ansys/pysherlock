@@ -248,8 +248,10 @@ def launch_and_connect(
         port=port,
         timeout=timeout,
         transport_mode=transport_mode,
+        certs_dir=certs_dir,
         uds_dir=uds_dir,
         uds_id=uds_id,
+        host=host,
     )
     return sherlock, ansys_install_path
 
@@ -261,6 +263,7 @@ def connect(
     certs_dir: str = None,
     uds_dir: str = None,
     uds_id: str = None,
+    host: str = LOCALHOST,
 ) -> Sherlock:
     r"""Connect to a local instance of Sherlock.
 
@@ -282,6 +285,9 @@ def connect(
         Directory for the UDS socket file.
     uds_id : str, optional
         Optional ID for the UDS socket file.
+    host: str, optional
+        IP address to start gRPC on.
+        The default is ``"127.0.0.1"``, which is the IP address for the local host.
 
     Returns
     -------
@@ -298,7 +304,7 @@ def connect(
     """
     try:
         channel = _connect_grpc_channel(
-            host=LOCALHOST,
+            host=host,
             port=port,
             uds_dir=uds_dir,
             uds_id=uds_id,
