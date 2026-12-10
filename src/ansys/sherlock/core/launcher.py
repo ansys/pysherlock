@@ -232,12 +232,12 @@ def launch_and_connect(
 
     """
     ansys_install_path = launch(
-        host,
-        port,
-        single_project_path,
-        sherlock_command_args,
-        year,
-        release_number,
+        host=host,
+        port=port,
+        single_project_path=single_project_path,
+        sherlock_command_args=sherlock_command_args,
+        year=year,
+        release_number=release_number,
         transport_mode=transport_mode,
         certs_dir=certs_dir,
         uds_dir=uds_dir,

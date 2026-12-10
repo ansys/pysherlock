@@ -131,17 +131,10 @@ class TestLauncher(unittest.TestCase):
         except Exception as e:
             self.assertEqual(f"invalid literal for int() with base 10: '{version}'", str(e))
 
-    @patch("ansys.sherlock.core.launcher.Sherlock")
-    @patch("ansys.sherlock.core.launcher.Common")
-    @patch("ansys.sherlock.core.launcher._wait_for_sherlock_grpc_ready")
-    @patch("ansys.sherlock.core.launcher._connect_grpc_channel")
+    @patch("ansys.sherlock.core.launcher.connect")
     @patch("ansys.sherlock.core.launcher.launch", return_value="ansys-install")
-    def test_launch_and_connect_forwards_connection_options(
-        self, mock_launch, mock_connect_channel, mock_wait_ready, mock_common, mock_sherlock
-    ):
-        mock_common.return_value.get_sherlock_info.return_value = None
-
-        result = launcher.launch_and_connect(
+    def test_launch_and_connect_forwards_connection_options(self, mock_launch, mock_connect):
+        sherlock, ansys_install_path = launcher.launch_and_connect(
             host="192.0.2.10",
             port=12345,
             single_project_path="project",
@@ -156,32 +149,46 @@ class TestLauncher(unittest.TestCase):
         )
 
         mock_launch.assert_called_once_with(
-            "192.0.2.10",
-            12345,
-            "project",
-            "--example",
-            2025,
-            2,
-            transport_mode="mtls",
-            certs_dir="custom-certs",
-            uds_dir="custom-uds",
-            uds_id="custom-id",
-        )
-        mock_connect_channel.assert_called_once_with(
             host="192.0.2.10",
             port=12345,
+            single_project_path="project",
+            sherlock_command_args="--example",
+            year=2025,
+            release_number=2,
             transport_mode="mtls",
             certs_dir="custom-certs",
             uds_dir="custom-uds",
             uds_id="custom-id",
         )
-        mock_wait_ready.assert_called_once_with(mock_connect_channel.return_value, 30)
-        self.assertEqual((mock_sherlock.return_value, "ansys-install"), result)
+        mock_connect.assert_called_once_with(
+            host="192.0.2.10",
+            port=12345,
+            timeout=30,
+            transport_mode="mtls",
+            certs_dir="custom-certs",
+            uds_dir="custom-uds",
+            uds_id="custom-id",
+        )
+        self.assertIs(mock_connect.return_value, sherlock)
+        self.assertEqual(mock_launch.return_value, ansys_install_path)
 
     @patch("ansys.sherlock.core.launcher.connect")
-    @patch("ansys.sherlock.core.launcher.launch", return_value="ansys-install")
+    @patch("ansys.sherlock.core.launcher.launch")
     def test_launch_and_connect_defaults(self, mock_launch, mock_connect):
         result = launcher.launch_and_connect()
+
+        mock_launch.assert_called_once_with(
+            host="127.0.0.1",
+            port=9090,
+            single_project_path="",
+            sherlock_command_args="",
+            year=None,
+            release_number=None,
+            transport_mode="mtls",
+            certs_dir=None,
+            uds_dir=None,
+            uds_id=None,
+        )
 
         mock_connect.assert_called_once_with(
             host="127.0.0.1",
@@ -192,8 +199,6 @@ class TestLauncher(unittest.TestCase):
             uds_dir=None,
             uds_id=None,
         )
-        mock_launch.assert_called_once()
-        self.assertEqual((mock_connect.return_value, "ansys-install"), result)
 
     @patch("ansys.sherlock.core.launcher.Sherlock")
     @patch("ansys.sherlock.core.launcher.Common")
