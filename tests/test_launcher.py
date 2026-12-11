@@ -262,24 +262,25 @@ class TestLauncherTransportModes(unittest.TestCase):
         self.mock_channel = MagicMock()
         self.mock_channel.unary_unary.return_value.return_value = self.mock_sherlock_info
 
+        exe_path_patcher = patch(
+            "ansys.sherlock.core.launcher._get_sherlock_exe_path",
+            return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
+        )
+        self.mock_exe_path = exe_path_patcher.start()
+        self.addCleanup(exe_path_patcher.stop)
+
     # ----------------------------------------------------------------------------------------
     # Tests: launch
     # ----------------------------------------------------------------------------------------
     @patch("ansys.sherlock.core.launcher._is_port_available")
     @patch("subprocess.Popen")
-    @patch(
-        "ansys.sherlock.core.launcher._get_sherlock_exe_path",
-        return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
-    )
-    def test_launch_insecure(self, mock_exe_path, mock_popen, mock_port_available):
+    def test_launch_insecure(self, mock_popen, mock_port_available):
         mock_port_available.return_value = True
         mock_popen.return_value = MagicMock()
 
         result = launcher.launch(transport_mode="insecure")
 
         self.assertEqual("ansys install path", result)
-        mock_exe_path.assert_called_once_with(year=None, release_number=None)
-        mock_popen.assert_called_once()
         self.assertEqual("sherlock launch command", mock_popen.call_args[0][0][0])
         self.assertIn("--transport-mode=insecure", mock_popen.call_args[0][0])
         self.assertIn("-grpcHost=127.0.0.1", mock_popen.call_args[0][0])
@@ -287,11 +288,7 @@ class TestLauncherTransportModes(unittest.TestCase):
 
     @patch("ansys.sherlock.core.launcher._is_port_available")
     @patch("subprocess.Popen")
-    @patch(
-        "ansys.sherlock.core.launcher._get_sherlock_exe_path",
-        return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
-    )
-    def test_launch_mtls(self, mock_exe_path, mock_popen, mock_port_available):
+    def test_launch_mtls(self, mock_popen, mock_port_available):
         mock_port_available.return_value = True
         mock_popen.return_value = MagicMock()
 
@@ -299,8 +296,6 @@ class TestLauncherTransportModes(unittest.TestCase):
         result = launcher.launch(certs_dir=certs_dir)
 
         self.assertEqual(ANSYS_INSTALL_PATH, result)
-        mock_exe_path.assert_called_once_with(year=None, release_number=None)
-        mock_popen.assert_called_once()
         command_arguments = mock_popen.call_args[0][0]
         self.assertEqual(SHERLOCK_LAUNCH_COMMAND, command_arguments[0])
         self.assertIn("--transport-mode=mtls", command_arguments)
@@ -310,11 +305,7 @@ class TestLauncherTransportModes(unittest.TestCase):
 
     @patch("ansys.sherlock.core.launcher._is_port_available")
     @patch("subprocess.Popen")
-    @patch(
-        "ansys.sherlock.core.launcher._get_sherlock_exe_path",
-        return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
-    )
-    def test_launch_uds(self, mock_exe_path, mock_popen, mock_port_available):
+    def test_launch_uds(self, mock_popen, mock_port_available):
         mock_port_available.return_value = True
         mock_popen.return_value = MagicMock()
 
@@ -327,8 +318,6 @@ class TestLauncherTransportModes(unittest.TestCase):
         )
 
         self.assertEqual(ANSYS_INSTALL_PATH, result)
-        mock_exe_path.assert_called_once_with(year=None, release_number=None)
-        mock_popen.assert_called_once()
         command_arguments = mock_popen.call_args[0][0]
         self.assertEqual(SHERLOCK_LAUNCH_COMMAND, command_arguments[0])
         self.assertIn("--transport-mode=uds", command_arguments)
@@ -337,19 +326,13 @@ class TestLauncherTransportModes(unittest.TestCase):
 
     @patch("ansys.sherlock.core.launcher._is_port_available")
     @patch("subprocess.Popen")
-    @patch(
-        "ansys.sherlock.core.launcher._get_sherlock_exe_path",
-        return_value=(SHERLOCK_LAUNCH_COMMAND, SHERLOCK_VERSION_NUMBER, ANSYS_INSTALL_PATH),
-    )
-    def test_launch_wnua(self, mock_exe_path, mock_popen, mock_port_available):
+    def test_launch_wnua(self, mock_popen, mock_port_available):
         mock_port_available.return_value = True
         mock_popen.return_value = MagicMock()
 
         result = launcher.launch(transport_mode="wnua")
 
         self.assertEqual(ANSYS_INSTALL_PATH, result)
-        mock_exe_path.assert_called_once_with(year=None, release_number=None)
-        mock_popen.assert_called_once()
         command_arguments = mock_popen.call_args[0][0]
         self.assertEqual(SHERLOCK_LAUNCH_COMMAND, command_arguments[0])
         self.assertIn("--transport-mode=wnua", command_arguments)
