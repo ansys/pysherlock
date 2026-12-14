@@ -9,6 +9,59 @@ This document contains the release notes for the project.
 
 .. towncrier release notes start
 
+`2.1.10 <https://github.com/ansys/pysherlock/releases/tag/v2.1.10>`_ - December 14, 2026
+========================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Added
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Fix: connect to Sherlock when mtls and certificate is not in the default dir
+          - `#1028 <https://github.com/ansys/pysherlock/pull/1028>`_
+
+
+  .. tab-item:: Documentation
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Chore: update CHANGELOG for v2.1.9
+          - `#1016 <https://github.com/ansys/pysherlock/pull/1016>`_
+
+        * - Build: Bump sphinx-design from 0.7.0 to 0.8.0 in the pip-deps group
+          - `#1017 <https://github.com/ansys/pysherlock/pull/1017>`_
+
+        * - Build: Bump the actions group with 13 updates
+          - `#1018 <https://github.com/ansys/pysherlock/pull/1018>`_, `#1021 <https://github.com/ansys/pysherlock/pull/1021>`_
+
+        * - Chore(pre-commit): Bump https://github.com/astral-sh/ruff-pre-commit from v0.17.3 to 0.17.4 in the pre-commit-hooks group
+          - `#1019 <https://github.com/ansys/pysherlock/pull/1019>`_
+
+        * - Build: Bump sphinx-autodoc-typehints from 3.17.5 to 3.17.6 in the pip-deps group
+          - `#1020 <https://github.com/ansys/pysherlock/pull/1020>`_
+
+        * - Chore(pre-commit): Bump https://github.com/astral-sh/ruff-pre-commit from v0.17.4 to 0.17.5 in the pre-commit-hooks group
+          - `#1022 <https://github.com/ansys/pysherlock/pull/1022>`_
+
+        * - Ci: Freeze hook versions in the \`\`.pre-commit-config.yaml\`\` file
+          - `#1023 <https://github.com/ansys/pysherlock/pull/1023>`_
+
+        * - Build: Bump sphinx-autodoc-typehints from 3.17.6 to 3.17.7 in the pip-deps group
+          - `#1025 <https://github.com/ansys/pysherlock/pull/1025>`_
+
+        * - Build: Bump the pip-deps group with 2 updates
+          - `#1027 <https://github.com/ansys/pysherlock/pull/1027>`_
+
+        * - Build: Bump ansys/actions/build-wheelhouse from 11.2.1 to 11.2.2
+          - `#1030 <https://github.com/ansys/pysherlock/pull/1030>`_
+
+
 `2.1.9 <https://github.com/ansys/pysherlock/releases/tag/v2.1.9>`_ - November 12, 2026
 ======================================================================================
 
