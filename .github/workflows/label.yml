@@ -84,7 +84,7 @@ jobs:
       pull-requests: write    # Required to comment on pull requests
     steps:
     - name: Suggest to add labels
-      uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 #v5.0.0
+      uses: peter-evans/create-or-update-comment@ee1792e7f5fa94c6de14b15cce9615664734c35d #v5.0.1
       # Execute only when no labels have been applied to the pull request
       if: toJSON(github.event.pull_request.labels.*.name) == '{}' # Empty labels
       with:
@@ -107,7 +107,7 @@ jobs:
       pull-requests: write    # Needed to comment on PR with changelog information
     runs-on: ubuntu-latest
     steps:
-    - uses: ansys/actions/doc-changelog@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+    - uses: ansys/actions/doc-changelog@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
       with:
         bot-user: ${{ secrets.PYANSYS_CI_BOT_USERNAME }}
         bot-email: ${{ secrets.PYANSYS_CI_BOT_EMAIL }}
